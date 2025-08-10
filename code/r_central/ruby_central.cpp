@@ -118,7 +118,9 @@
 #include "menu_confirmation_sdcard_update.h"
 #include "process_router_messages.h"
 #include "quickactions.h"
+#if defined(HW_PLATFORM_RADXA)
 #include "oled/oled_render.h"
+#endif
 
 u32 s_idBgImage[3];
 u32 s_idBgImageMenu[3];
@@ -2408,7 +2410,7 @@ int main(int argc, char *argv[])
       
    save_ControllerInterfacesSettings();
 
-   #if defined (HW_PLATFORM_RADXA) || defined(HW_PLATFORM_LINUX_GENERIC)
+   #if defined (HW_PLATFORM_RADXA)
    log_line("Ruby OLED Init...");
    if ( hardware_i2c_has_oled_screen() )
    {
@@ -2499,7 +2501,7 @@ int main(int argc, char *argv[])
    if ( ! g_bIsReinit )
       pairing_stop();
 
-   #if defined (HW_PLATFORM_RADXA) || defined(HW_PLATFORM_LINUX_GENERIC)
+   #if defined (HW_PLATFORM_RADXA)
    oled_render_shutdown();
    #endif
    
@@ -2523,7 +2525,7 @@ int main(int argc, char *argv[])
 
    render_free_engine();
 
-   #if defined (HW_PLATFORM_RADXA) || defined(HW_PLATFORM_LINUX_GENERIC)
+   #if defined (HW_PLATFORM_RADXA)
    ruby_drm_core_uninit();
    #endif
 
