@@ -37,6 +37,8 @@
 #include <semaphore.h>
 #include <pthread.h>
 #include <signal.h>
+#include <sys/types.h>
+#include <sys/stat.h>
 #include <errno.h>
 #include <string.h>
 #include <unistd.h>
@@ -507,11 +509,13 @@ void _rx_video_output_open_pipe_to_streamer()
    }
 
    int iRetries = 100;
+   // Ensure FIFO exists
+   mkfifo(FIFO_RUBY_STATION_VIDEO_STREAM_DISPLAY, 0666);
    while ( iRetries > 0 )
    {
       iRetries--;
       //s_fPipeVideoOutToStreamer = open(FIFO_RUBY_STATION_VIDEO_STREAM_DISPLAY, O_CREAT | O_WRONLY | O_NONBLOCK);
-      s_fPipeVideoOutToStreamer = open(FIFO_RUBY_STATION_VIDEO_STREAM_DISPLAY, O_CREAT | O_WRONLY);
+      s_fPipeVideoOutToStreamer = open(FIFO_RUBY_STATION_VIDEO_STREAM_DISPLAY, O_WRONLY);
       if ( s_fPipeVideoOutToStreamer < 0 )
       {
          log_error_and_alarm("[VideoOutput] Failed to open video output pipe to streamer write endpoint: %s, error code (%d): [%s]",

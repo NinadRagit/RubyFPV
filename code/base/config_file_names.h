@@ -181,6 +181,43 @@
 // -------------------------------------------------------------------------------
 
 
+#if defined(HW_PLATFORM_LINUX_GENERIC)
+
+#define FOLDER_BINARIES "/opt/ruby/"
+#define FOLDER_DRIVERS "/opt/ruby/drivers/"
+#define FOLDER_CONFIG "/opt/ruby/config/"
+#define FOLDER_CONFIG_MODELS "/opt/ruby/config/models/"
+#define FOLDER_VEHICLE_HISTORY "/opt/ruby/config/models/history-%d/"
+#define FOLDER_LOGS "/opt/ruby/logs/"
+#define FOLDER_MEDIA "/opt/ruby/media/"
+#define FOLDER_MEDIA_VEHICLE_DATA "/opt/ruby/media/vehicle-%u/"
+#define FOLDER_RESOURCES "/opt/ruby/res/"
+#define FOLDER_OSD_PLUGINS "/opt/ruby/plugins/osd/"
+#define FOLDER_CORE_PLUGINS "/opt/ruby/plugins/core/"
+#define FOLDER_UPDATES "/opt/ruby/updates/"
+#define FOLDER_RUBY_TEMP "/opt/ruby/tmp/"
+#define FOLDER_USB_MOUNT "/opt/ruby/tmp/tmpusbfiles/"
+#define FOLDER_TEMP_VIDEO_MEM "/opt/ruby/tmp/memdisk/"
+#define FOLDER_WINDOWS_PARTITION "/"
+#define FOLDER_CALIBRATION_FILES "/opt/ruby/cal/"
+
+#define FILE_FORCE_VEHICLE "/opt/ruby/forcevehicle"
+#define FILE_FORCE_VEHICLE_NO_CAMERA "/opt/ruby/force_no_camera"
+#define FILE_FORCE_CONTROLLER "/opt/ruby/forcecontroller"
+#define FILE_FORCE_ROUTER "/opt/ruby/forcerouter"
+#define FILE_FORCE_RESET "/opt/ruby/forcereset"
+#define FILE_BOOT_LOG_STEPS "/opt/ruby/bootstepslog.txt"
+
+#define VIDEO_PLAYER_PIPE "ruby_player_pc"
+#define VIDEO_PLAYER_SM "ruby_player_pc"
+#define VIDEO_PLAYER_UDP "ruby_player_pc"
+#define VIDEO_PLAYER_OFFLINE "ruby_player_pc"
+
+#endif
+
+// -------------------------------------------------------------------------------
+
+
 #ifdef HW_PLATFORM_OPENIPC_CAMERA
 
 #define FOLDER_BINARIES "/usr/sbin/"
