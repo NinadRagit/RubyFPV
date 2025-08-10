@@ -35,6 +35,8 @@
 #include <time.h>
 #include <sys/resource.h>
 #include <semaphore.h>
+#include <sys/types.h>
+#include <sys/stat.h>
 #include <pthread.h>
 #include <signal.h>
 #include <errno.h>
@@ -153,10 +155,19 @@ void* _thread_video_recording(void *argument)
 
    log_line("[VideoRecording-Th] Recording to output file: (%s)", s_szFileRecordingOutput);
 
+   // Ensure output directory exists
+   char szDir[512];
+   strcpy(szDir, s_szFileRecordingOutput);
+   for (int i = (int)strlen(szDir)-1; i>=0; --i) { if (szDir[i]=='/') { szDir[i]='\0'; break; } }
+   if ( strlen(szDir) > 0 )
+   {
+      char szMk[640]; sprintf(szMk, "mkdir -p %s", szDir);
+      hw_execute_bash_command(szMk, NULL);
+   }
    int iOpenFlags = O_CREAT | O_WRONLY;
    //if ( RUBY_PIPES_EXTRA_FLAGS & O_NONBLOCK )
    //   iOpenFlags |= O_NONBLOCK;
-   s_iFileVideoRecordingOutput = open(s_szFileRecordingOutput, iOpenFlags);
+   s_iFileVideoRecordingOutput = open(s_szFileRecordingOutput, iOpenFlags, 0666);
    if ( -1 == s_iFileVideoRecordingOutput )
    {
       _recording_write_error("Failed to create recording file.");
@@ -392,10 +403,12 @@ void rx_video_recording_start()
    s_bRecording = true;
    s_bRequestStopRecordingThread = false;
    int iRetries = 100;
+   // Ensure FIFO exists
+   mkfifo(FIFO_RUBY_STATION_VIDEO_STREAM_RECORDING, 0666);
    while ( iRetries > 0 )
    {
       iRetries--;
-      s_iPipeRecordingThreadRead = open(FIFO_RUBY_STATION_VIDEO_STREAM_RECORDING, O_CREAT | O_RDONLY | O_NONBLOCK);
+      s_iPipeRecordingThreadRead = open(FIFO_RUBY_STATION_VIDEO_STREAM_RECORDING, O_RDONLY | O_NONBLOCK);
       if ( s_iPipeRecordingThreadRead > 0 )
          break;
       log_line("[VideoRecording] Failed to open video recording pipe read endpoint: %s, error code (%d): [%s]",
@@ -416,7 +429,7 @@ void rx_video_recording_start()
    while ( iRetries > 0 )
    {
       iRetries--;
-      s_iPipeRecordingThreadWrite = open(FIFO_RUBY_STATION_VIDEO_STREAM_RECORDING, O_CREAT | O_WRONLY | O_NONBLOCK);
+      s_iPipeRecordingThreadWrite = open(FIFO_RUBY_STATION_VIDEO_STREAM_RECORDING, O_WRONLY | O_NONBLOCK);
       if ( s_iPipeRecordingThreadWrite > 0 )
          break;
       log_line("[VideoRecording] Failed to open video recording pipe write endpoint: %s, error code (%d): [%s]",
